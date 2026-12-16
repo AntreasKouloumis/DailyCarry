@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using AntreasKouloumis.Libraries.Extensions;
+using OpusGrade.DailyCarry.Extensions;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// Runtime object pool that manages active and cached elements.

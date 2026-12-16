@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// Runtime registry that tracks active elements by ID. Not serialized; cleared on domain reload.

@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace AntreasKouloumis.Libraries.Animations.Handlers {
+namespace OpusGrade.DailyCarry.Animations.Handlers {
 
     /// <summary>
     /// Handles graphic fade animations.

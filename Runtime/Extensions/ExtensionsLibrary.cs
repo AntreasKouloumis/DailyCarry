@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using AntreasKouloumis.Libraries.Enums;
+using OpusGrade.DailyCarry.Enums;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace AntreasKouloumis.Libraries.Extensions {
+namespace OpusGrade.DailyCarry.Extensions {
 
     /// <summary>
     /// Extension methods shared across projects.

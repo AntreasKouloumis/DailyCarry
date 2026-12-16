@@ -1,8 +1,8 @@
 {
-    "name": "AntreasKouloumis.UTK.Editor",
-    "rootNamespace": "AntreasKouloumis.Libraries.Editors",
+    "name": "OpusGrade.DailyCarry.Editor",
+    "rootNamespace": "OpusGrade.DailyCarry.Editors",
     "references": [
-        "AntreasKouloumis.UTK",
+        "OpusGrade.DailyCarry",
         "Unity.TextMeshPro",
         "UnityEngine.UI"
     ],

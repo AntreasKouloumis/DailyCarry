@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.Attributes {
+namespace OpusGrade.DailyCarry.Editors.Attributes {
 
     /// <summary>
     /// Marks a field as read-only in the inspector.

@@ -1,8 +1,8 @@
 #if UNITY_EDITOR
-using AntreasKouloumis.Libraries.Collections;
+using OpusGrade.DailyCarry.Collections;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.Collections {
+namespace OpusGrade.DailyCarry.Editors.Collections {
 
     /// <summary>
     /// Custom inspector for CacheIndex assets.

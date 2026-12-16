@@ -1,4 +1,4 @@
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// Implement on Components managed by a Cache to receive lifecycle callbacks on pool transitions.

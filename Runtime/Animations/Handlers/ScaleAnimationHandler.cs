@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Animations.Handlers {
+namespace OpusGrade.DailyCarry.Animations.Handlers {
 
     /// <summary>
     /// Handles scale animations.

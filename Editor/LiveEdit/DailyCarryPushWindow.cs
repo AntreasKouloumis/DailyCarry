@@ -4,13 +4,13 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
+namespace OpusGrade.DailyCarry.Editors.LiveEdit {
 
     /// <summary>
-    /// Commits the live UTK clone, bumps the version, tags it, pushes to GitHub
+    /// Commits the live DailyCarry clone, bumps the version, tags it, pushes to GitHub
     /// and switches this project back to the new released version.
     /// </summary>
-    internal sealed class UtkPushWindow : EditorWindow {
+    internal sealed class DailyCarryPushWindow : EditorWindow {
 
         private static readonly Regex VersionRegex = new Regex("\"version\"\\s*:\\s*\"(\\d+)\\.(\\d+)\\.(\\d+)\"");
 
@@ -24,23 +24,23 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
         private Vector2 scroll;
 
         public static void Open() {
-            var window = GetWindow<UtkPushWindow>(true, "Push Live UTK Changes");
+            var window = GetWindow<DailyCarryPushWindow>(true, "Push Live DailyCarry Changes");
             window.minSize = new Vector2(460, 360);
             window.Refresh();
             window.ShowUtility();
         }
 
         private void Refresh() {
-            clone = UtkLiveEdit.LocalClonePath;
+            clone = DailyCarryLiveEdit.LocalClonePath;
 
-            UtkLiveEdit.RunGit("status --porcelain", clone, out string status);
+            DailyCarryLiveEdit.RunGit("status --porcelain", clone, out string status);
             changes = status.Trim();
 
-            lastTag = UtkLiveEdit.RunGit("describe --tags --abbrev=0", clone, out string described) ? described.Trim() : null;
+            lastTag = DailyCarryLiveEdit.RunGit("describe --tags --abbrev=0", clone, out string described) ? described.Trim() : null;
             bool commitsAhead = false;
 
             if (lastTag != null) {
-                UtkLiveEdit.RunGit($"rev-list --count {lastTag}..HEAD", clone, out string count);
+                DailyCarryLiveEdit.RunGit($"rev-list --count {lastTag}..HEAD", clone, out string count);
                 commitsAhead = int.TryParse(count.Trim(), out int ahead) && ahead > 0;
             }
 
@@ -64,7 +64,7 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
 
                 if (GUILayout.Button("Switch back to released version", GUILayout.Height(28))) {
                     Close();
-                    UtkLiveEdit.UseReleased();
+                    DailyCarryLiveEdit.UseReleased();
                 }
 
                 return;
@@ -100,34 +100,34 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
         private void PushAndRelease() {
             string tag = $"v{version}";
 
-            if (UtkLiveEdit.RunGit($"rev-parse -q --verify refs/tags/{tag}", clone, out _)) {
+            if (DailyCarryLiveEdit.RunGit($"rev-parse -q --verify refs/tags/{tag}", clone, out _)) {
                 Fail($"Tag {tag} already exists. Pick a higher version.");
 
                 return;
             }
 
             try {
-                EditorUtility.DisplayProgressBar(UtkLiveEdit.DialogTitle, "Updating package.json and CHANGELOG...", 0.1f);
+                EditorUtility.DisplayProgressBar(DailyCarryLiveEdit.DialogTitle, "Updating package.json and CHANGELOG...", 0.1f);
                 BumpVersion();
                 PrependChangelog();
 
-                string messageFile = Path.Combine(Path.GetTempPath(), "utk-commit-message.txt");
+                string messageFile = Path.Combine(Path.GetTempPath(), "dailycarry-commit-message.txt");
                 File.WriteAllText(messageFile, message.Trim() + "\n");
 
-                EditorUtility.DisplayProgressBar(UtkLiveEdit.DialogTitle, "Committing...", 0.3f);
+                EditorUtility.DisplayProgressBar(DailyCarryLiveEdit.DialogTitle, "Committing...", 0.3f);
 
-                if (!UtkLiveEdit.RunGit("add -A", clone, out string addOutput)) { Fail("git add failed:\n\n" + addOutput); return; }
+                if (!DailyCarryLiveEdit.RunGit("add -A", clone, out string addOutput)) { Fail("git add failed:\n\n" + addOutput); return; }
 
-                if (!UtkLiveEdit.RunGit($"commit -F \"{messageFile}\"", clone, out string commitOutput)) { Fail("git commit failed:\n\n" + commitOutput); return; }
+                if (!DailyCarryLiveEdit.RunGit($"commit -F \"{messageFile}\"", clone, out string commitOutput)) { Fail("git commit failed:\n\n" + commitOutput); return; }
 
-                if (!UtkLiveEdit.RunGit($"tag {tag}", clone, out string tagOutput)) { Fail("git tag failed:\n\n" + tagOutput); return; }
+                if (!DailyCarryLiveEdit.RunGit($"tag {tag}", clone, out string tagOutput)) { Fail("git tag failed:\n\n" + tagOutput); return; }
 
-                EditorUtility.DisplayProgressBar(UtkLiveEdit.DialogTitle, "Pushing to GitHub...", 0.6f);
+                EditorUtility.DisplayProgressBar(DailyCarryLiveEdit.DialogTitle, "Pushing to GitHub...", 0.6f);
 
-                if (!UtkLiveEdit.RunGit("push origin HEAD", clone, out string pushOutput) ||
-                    !UtkLiveEdit.RunGit($"push origin {tag}", clone, out pushOutput)) {
+                if (!DailyCarryLiveEdit.RunGit("push origin HEAD", clone, out string pushOutput) ||
+                    !DailyCarryLiveEdit.RunGit($"push origin {tag}", clone, out pushOutput)) {
                     Fail("Committed and tagged locally, but the push failed:\n\n" + pushOutput +
-                         "\n\nRun AntreasKouloumis.bat to switch to your personal GitHub account, then in the UTK folder run:\n\ngit push origin HEAD --tags\n\nYou are still in LIVE mode.");
+                         "\n\nRun AntreasKouloumis.bat to switch to your personal GitHub account, then in the DailyCarry folder run:\n\ngit push origin HEAD --tags\n\nYou are still in LIVE mode.");
 
                     return;
                 }
@@ -135,9 +135,9 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
                 EditorUtility.ClearProgressBar();
             }
 
-            UtkLiveEdit.WriteDependency($"{UtkLiveEdit.RepoUrl}#{tag}");
-            Debug.Log($"UTK: released {tag} and switched this project to it.");
-            EditorUtility.DisplayDialog(UtkLiveEdit.DialogTitle, $"Released {tag}.\n\nThis project now uses the released version. Commit the updated Packages/manifest.json and packages-lock.json in this project.", "OK");
+            DailyCarryLiveEdit.WriteDependency($"{DailyCarryLiveEdit.RepoUrl}#{tag}");
+            Debug.Log($"DailyCarry: released {tag} and switched this project to it.");
+            EditorUtility.DisplayDialog(DailyCarryLiveEdit.DialogTitle, $"Released {tag}.\n\nThis project now uses the released version. Commit the updated Packages/manifest.json and packages-lock.json in this project.", "OK");
             Close();
         }
 
@@ -168,7 +168,7 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
 
         private static void Fail(string text) {
             EditorUtility.ClearProgressBar();
-            EditorUtility.DisplayDialog(UtkLiveEdit.DialogTitle, text, "OK");
+            EditorUtility.DisplayDialog(DailyCarryLiveEdit.DialogTitle, text, "OK");
         }
 
     }

@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Data {
+namespace OpusGrade.DailyCarry.Data {
 
     /// <summary>
     /// Supplies ScriptableObject data to toolkit components. Each project implements this

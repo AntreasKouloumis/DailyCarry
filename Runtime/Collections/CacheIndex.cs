@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// IndexTuple with serialized pool configuration for use with Cache.

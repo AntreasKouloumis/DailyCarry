@@ -1,11 +1,11 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
-using AntreasKouloumis.Libraries.Collections;
+using OpusGrade.DailyCarry.Collections;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.Collections {
+namespace OpusGrade.DailyCarry.Editors.Collections {
 
     /// <summary>
     /// Custom inspector for Index assets.

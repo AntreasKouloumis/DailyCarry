@@ -3,7 +3,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.Attributes {
+namespace OpusGrade.DailyCarry.Editors.Attributes {
 
     /// <summary>
     /// Property drawer for ButtonAttribute.

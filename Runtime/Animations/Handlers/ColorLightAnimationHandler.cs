@@ -1,9 +1,9 @@
 using System;
 using System.Collections;
-using AntreasKouloumis.Libraries.Extensions;
+using OpusGrade.DailyCarry.Extensions;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Animations.Handlers {
+namespace OpusGrade.DailyCarry.Animations.Handlers {
 
     /// <summary>
     /// Handles light color animations.

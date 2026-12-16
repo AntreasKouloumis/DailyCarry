@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.Folders {
+namespace OpusGrade.DailyCarry.Editors.Folders {
 
     /// <summary>
     /// Colour-codes folders in the Unity project window.

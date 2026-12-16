@@ -1,6 +1,10 @@
-# AntreasKouloumis UTK
+# DailyCarry
 
-Reusable Unity toolkit used across my projects.
+Unity toolkit: animation handlers, collections, extensions, 3D layout groups, inspector attributes and editor tools, as a UPM package.
+
+**Everything you reach for, every project.** Part of [OpusGrade](https://github.com/AntreasKouloumis/OpusGrade).
+
+## What it does
 
 - **Animations**: animation handlers (move, rotate, scale, fade, colour) driven by `AnimationData`
 - **Collections**: cache, catalog and index ScriptableObject collections with custom inspectors
@@ -12,11 +16,11 @@ Reusable Unity toolkit used across my projects.
 
 ## Install
 
-Requires UniTask in the project (Unity packages cannot declare git dependencies):
+Requires Unity 6.0 or newer, and UniTask in the project (Unity packages cannot declare git dependencies). Add both to `Packages/manifest.json`:
 
 ```
 "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
-"com.antreaskouloumis.utk": "https://github.com/AntreasKouloumis/AntreasKouloumisUTK.git#v1.0.0"
+"com.opusgrade.dailycarry": "https://github.com/AntreasKouloumis/DailyCarry.git#v2.0.0"
 ```
 
 ## Data
@@ -29,16 +33,20 @@ DataProvider.Register(new MyDataProvider()); // implements IDataProvider
 
 ## Editing the toolkit from a project
 
-Click the **UTK** button in the main toolbar (next to Play), or use **Tools > AntreasKouloumis UTK**.
+Click the **DailyCarry** button in the main toolbar (next to Play), or use **Tools > DailyCarry**.
 
-- **UTK: v1.x.x** means the project uses the released version from GitHub.
-- **UTK: LIVE** means the project uses your local clone (default: a folder named `AntreasKouloumisUTK` next to the project), so edits apply immediately.
+- **DailyCarry: v2.x.x** means the project uses the released version from GitHub.
+- **DailyCarry: LIVE** means the project uses your local clone (default: `OpusGrade/DailyCarry` next to the project), so edits apply immediately.
 
-To release changes: commit in the UTK folder, bump `version` in `package.json`, then
+To release changes: commit in the DailyCarry folder, bump `version` in `package.json`, then
 
 ```
-git tag v1.1.0
+git tag v2.1.0
 git push origin main --tags
 ```
 
 and click the button to switch the project back to the released version.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

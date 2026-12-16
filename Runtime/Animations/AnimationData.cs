@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Animations {
+namespace OpusGrade.DailyCarry.Animations {
 
     /// <summary>
     /// Defines a single animation's delay, duration, easing curve, and target property.

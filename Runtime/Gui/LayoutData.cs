@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Gui {
+namespace OpusGrade.DailyCarry.Gui {
 
     /// <summary>
     /// Defines layout mode, alignment, spacing, and screen-ratio settings.

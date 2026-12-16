@@ -1,6 +1,6 @@
 {
-    "name": "AntreasKouloumis.UTK",
-    "rootNamespace": "AntreasKouloumis.Libraries",
+    "name": "OpusGrade.DailyCarry",
+    "rootNamespace": "OpusGrade.DailyCarry",
     "references": [
         "UniTask",
         "Unity.TextMeshPro",

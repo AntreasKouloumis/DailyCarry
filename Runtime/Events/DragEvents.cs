@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace AntreasKouloumis.Libraries.Events {
+namespace OpusGrade.DailyCarry.Events {
 
     /// <summary>
     /// Forwards drag events via UnityEvents.

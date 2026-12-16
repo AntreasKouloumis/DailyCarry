@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// Design-time collection of ScriptableObject data entries with lookup by ID, first, and random.

@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 
-namespace AntreasKouloumis.Libraries.Events {
+namespace OpusGrade.DailyCarry.Events {
 
     /// <summary>
     /// Forwards collision and trigger events via UnityEvents.

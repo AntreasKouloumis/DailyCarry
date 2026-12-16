@@ -1,4 +1,4 @@
-﻿namespace AntreasKouloumis.Libraries.Enums {
+﻿namespace OpusGrade.DailyCarry.Enums {
 
     /// <summary>
     /// Common enum definitions shared across projects.

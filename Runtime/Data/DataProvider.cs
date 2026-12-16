@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Data {
+namespace OpusGrade.DailyCarry.Data {
 
     /// <summary>
     /// Static access point for the project's <see cref="IDataProvider"/>.

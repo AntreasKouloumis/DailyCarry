@@ -1,9 +1,10 @@
 {
-  "name": "com.antreaskouloumis.utk",
-  "version": "1.0.1",
-  "displayName": "AntreasKouloumis UTK",
-  "description": "Antreas Kouloumis' Unity toolkit: animation handlers, cache, catalog and index collections, extension and utility libraries, 3D layout groups, inspector attributes and drawers, folder colour coding, script templates and helper sprites.",
+  "name": "com.opusgrade.dailycarry",
+  "version": "2.0.0",
+  "displayName": "DailyCarry",
+  "description": "DailyCarry, part of OpusGrade: Antreas Kouloumis' everyday Unity toolkit. Animation handlers, cache, catalog and index collections, extension and utility libraries, 3D layout groups, inspector attributes and drawers, folder colour coding, script templates and helper sprites.",
   "unity": "6000.0",
+  "license": "MIT",
   "author": {
     "name": "Antreas Kouloumis",
     "url": "https://www.antreaskouloumis.com"

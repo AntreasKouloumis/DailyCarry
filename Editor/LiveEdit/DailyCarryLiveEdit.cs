@@ -10,35 +10,35 @@ using Debug = UnityEngine.Debug;
 using UnityEditor.Toolbars;
 #endif
 
-namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
+namespace OpusGrade.DailyCarry.Editors.LiveEdit {
 
     /// <summary>
-    /// Switches this project's UTK dependency between the released git version and a local clone
-    /// you can edit live. Toolbar button next to Play, plus Tools > AntreasKouloumis UTK.
+    /// Switches this project's DailyCarry dependency between the released git version and a local clone
+    /// you can edit live. Toolbar button next to Play, plus Tools > DailyCarry.
     /// </summary>
-    public static class UtkLiveEdit {
+    public static class DailyCarryLiveEdit {
 
-        public const string PackageName = "com.antreaskouloumis.utk";
-        public const string RepoUrl = "https://github.com/AntreasKouloumis/AntreasKouloumisUTK.git";
+        public const string PackageName = "com.opusgrade.dailycarry";
+        public const string RepoUrl = "https://github.com/AntreasKouloumis/DailyCarry.git";
 
-        internal const string DialogTitle = "AntreasKouloumis UTK";
-        internal const string MenuRoot = "Tools/AntreasKouloumis UTK/";
-        private const string ClonePathKey = "AntreasKouloumis.UTK.LocalClonePath";
-        private const string LastReleaseKey = "AntreasKouloumis.UTK.LastRelease";
+        internal const string DialogTitle = "DailyCarry";
+        internal const string MenuRoot = "Tools/DailyCarry/";
+        private const string ClonePathKey = "OpusGrade.DailyCarry.LocalClonePath";
+        private const string LastReleaseKey = "OpusGrade.DailyCarry.LastRelease";
 
         private static string ProjectRoot => Path.GetDirectoryName(Application.dataPath);
         private static string PackagesDir => Path.Combine(ProjectRoot, "Packages");
         private static string ManifestPath => Path.Combine(PackagesDir, "manifest.json");
 
-        /// <summary>Folder of the local UTK git clone. Defaults to a sibling of this project.</summary>
+        /// <summary>Folder of the local DailyCarry git clone. Defaults to a sibling of this project.</summary>
         public static string LocalClonePath {
-            get => EditorPrefs.GetString(ClonePathKey, Path.GetFullPath(Path.Combine(ProjectRoot, "..", "AntreasKouloumisUTK")));
+            get => EditorPrefs.GetString(ClonePathKey, Path.GetFullPath(Path.Combine(ProjectRoot, "..", "OpusGrade", "DailyCarry")));
             set => EditorPrefs.SetString(ClonePathKey, value);
         }
 
         public static bool IsLive => ReadDependency()?.StartsWith("file:", StringComparison.Ordinal) == true;
 
-        public static string StatusLabel => IsLive ? "UTK: LIVE" : $"UTK: {ReleasedVersion ?? "not installed"}";
+        public static string StatusLabel => IsLive ? "DailyCarry: LIVE" : $"DailyCarry: {ReleasedVersion ?? "not installed"}";
 
         private static string ReleasedVersion {
             get {
@@ -54,11 +54,11 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
         #region Toolbar and menu
 
 #if UNITY_6000_3_OR_NEWER
-        [MainToolbarElement("AntreasKouloumis/UTK", defaultDockPosition = MainToolbarDockPosition.Middle)]
+        [MainToolbarElement("OpusGrade/DailyCarry", defaultDockPosition = MainToolbarDockPosition.Middle)]
         public static MainToolbarElement ToolbarButton() {
             string tooltip = IsLive
-                ? $"Editing UTK live from {LocalClonePath}. Click to switch back to the released version."
-                : "Using the released UTK version. Click to edit it live from your local clone.";
+                ? $"Editing DailyCarry live from {LocalClonePath}. Click to switch back to the released version."
+                : "Using the released DailyCarry version. Click to edit it live from your local clone.";
 
             return new MainToolbarButton(new MainToolbarContent(StatusLabel, tooltip), Toggle);
         }
@@ -72,7 +72,7 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
         [MenuItem(MenuRoot + "Edit Live", false, 0)]
         public static void GoLive() {
             if (IsLive) {
-                Debug.Log("UTK: already live.");
+                Debug.Log("DailyCarry: already live.");
 
                 return;
             }
@@ -93,13 +93,13 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
             if (!string.IsNullOrEmpty(current)) EditorPrefs.SetString(LastReleaseKey, current);
 
             WriteDependency("file:" + ToManifestPath(clone));
-            Debug.Log($"UTK: now LIVE from {clone}. Edits there apply to this project immediately.");
+            Debug.Log($"DailyCarry: now LIVE from {clone}. Edits there apply to this project immediately.");
         }
 
         [MenuItem(MenuRoot + "Use Released Version", false, 1)]
         public static void UseReleased() {
             if (!IsLive) {
-                Debug.Log($"UTK: already on released {ReleasedVersion}.");
+                Debug.Log($"DailyCarry: already on released {ReleasedVersion}.");
 
                 return;
             }
@@ -111,7 +111,7 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
                 RunGit("status --porcelain", clone, out string status);
 
                 if (!string.IsNullOrWhiteSpace(status) &&
-                    !EditorUtility.DisplayDialog(DialogTitle, "The local UTK clone has uncommitted changes. They will not be in the released version.\n\nSwitch anyway?", "Switch", "Cancel"))
+                    !EditorUtility.DisplayDialog(DialogTitle, "The local DailyCarry clone has uncommitted changes. They will not be in the released version.\n\nSwitch anyway?", "Switch", "Cancel"))
                     return;
 
                 if (RunGit("describe --tags --abbrev=0", clone, out string described)) tag = described.Trim();
@@ -120,7 +120,7 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
                     RunGit($"ls-remote --tags origin {tag}", clone, out string remoteTag);
 
                     if (string.IsNullOrWhiteSpace(remoteTag)) {
-                        EditorUtility.DisplayDialog(DialogTitle, $"Tag {tag} is not on GitHub yet. In the UTK folder run:\n\ngit push origin main --tags", "OK");
+                        EditorUtility.DisplayDialog(DialogTitle, $"Tag {tag} is not on GitHub yet. In the DailyCarry folder run:\n\ngit push origin main --tags", "OK");
 
                         return;
                     }
@@ -137,17 +137,17 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
             string target = tag != null ? $"{RepoUrl}#{tag}" : EditorPrefs.GetString(LastReleaseKey, null);
 
             if (string.IsNullOrEmpty(target) || target.StartsWith("file:", StringComparison.Ordinal)) {
-                EditorUtility.DisplayDialog(DialogTitle, "No released version found. Tag one in the UTK folder first:\n\ngit tag v1.0.0\ngit push origin main --tags", "OK");
+                EditorUtility.DisplayDialog(DialogTitle, "No released version found. Tag one in the DailyCarry folder first:\n\ngit tag v1.0.0\ngit push origin main --tags", "OK");
 
                 return;
             }
 
             WriteDependency(target);
-            Debug.Log($"UTK: now on released {target}.");
+            Debug.Log($"DailyCarry: now on released {target}.");
         }
 
         [MenuItem(MenuRoot + "Push Live Changes...", false, 10)]
-        private static void PushLiveChanges() => UtkPushWindow.Open();
+        private static void PushLiveChanges() => DailyCarryPushWindow.Open();
 
         [MenuItem(MenuRoot + "Discard Live Changes", false, 11)]
         public static void DiscardLiveChanges() {
@@ -156,15 +156,15 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
             int changed = string.IsNullOrWhiteSpace(status) ? 0 : status.Trim().Split('\n').Length;
 
             string message = changed == 0
-                ? "No uncommitted changes in the UTK clone.\n\nSwitch back to the released version?"
-                : $"Permanently discard {changed} changed file(s) in the UTK clone, including new files, and switch back to the released version?\n\nThis cannot be undone.";
+                ? "No uncommitted changes in the DailyCarry clone.\n\nSwitch back to the released version?"
+                : $"Permanently discard {changed} changed file(s) in the DailyCarry clone, including new files, and switch back to the released version?\n\nThis cannot be undone.";
 
             if (!EditorUtility.DisplayDialog(DialogTitle, message, changed == 0 ? "Switch" : "Discard", "Cancel")) return;
 
             if (changed > 0) {
                 RunGit("reset --hard HEAD", clone, out string resetOutput);
                 RunGit("clean -fd", clone, out string cleanOutput);
-                Debug.Log($"UTK: discarded live changes.\n{resetOutput}{cleanOutput}");
+                Debug.Log($"DailyCarry: discarded live changes.\n{resetOutput}{cleanOutput}");
             }
 
             UseReleased();
@@ -189,7 +189,7 @@ namespace AntreasKouloumis.Libraries.Editors.LiveEdit {
 
         [MenuItem(MenuRoot + "Set Local Clone Folder...", false, 21)]
         private static void SetLocalClone() {
-            string folder = EditorUtility.OpenFolderPanel("UTK local clone folder", LocalClonePath, "");
+            string folder = EditorUtility.OpenFolderPanel("DailyCarry local clone folder", LocalClonePath, "");
             if (!string.IsNullOrEmpty(folder)) LocalClonePath = folder;
         }
 

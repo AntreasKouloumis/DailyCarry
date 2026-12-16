@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
-using AntreasKouloumis.Libraries.Data;
-using AntreasKouloumis.Libraries.Extensions;
+using OpusGrade.DailyCarry.Data;
+using OpusGrade.DailyCarry.Extensions;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Animations.Handlers {
+namespace OpusGrade.DailyCarry.Animations.Handlers {
 
     /// <summary>
     /// Base class for all animation handlers.

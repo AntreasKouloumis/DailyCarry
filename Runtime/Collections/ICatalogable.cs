@@ -1,4 +1,4 @@
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// Implement on ScriptableObject data types to make them identifiable within a Catalog.

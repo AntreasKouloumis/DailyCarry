@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace AntreasKouloumis.Libraries.Templates {
+namespace OpusGrade.DailyCarry.Templates {
 
     /// <summary>
     /// Template for ScriptableObject scripts.

@@ -1,9 +1,9 @@
 using System;
 using System.Collections;
-using AntreasKouloumis.Libraries.Enums;
+using OpusGrade.DailyCarry.Enums;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Animations.Handlers {
+namespace OpusGrade.DailyCarry.Animations.Handlers {
 
     /// <summary>
     /// Handles move animations.

@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
-using AntreasKouloumis.Libraries.Extensions;
+using OpusGrade.DailyCarry.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace AntreasKouloumis.Libraries.Animations.Handlers {
+namespace OpusGrade.DailyCarry.Animations.Handlers {
 
     /// <summary>
     /// Handles graphic color animations.

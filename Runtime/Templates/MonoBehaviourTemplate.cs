@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Templates {
+namespace OpusGrade.DailyCarry.Templates {
 
     /// <summary>
     /// Template for MonoBehaviour scripts.

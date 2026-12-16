@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using AntreasKouloumis.Libraries.Data;
+using OpusGrade.DailyCarry.Data;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Gui {
+namespace OpusGrade.DailyCarry.Gui {
 
     /// <summary>
     /// Arranges child elements vertically in 3D space.

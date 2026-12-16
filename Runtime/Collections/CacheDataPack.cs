@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Collections {
+namespace OpusGrade.DailyCarry.Collections {
 
     /// <summary>
     /// Serialized pool configuration for Cache.

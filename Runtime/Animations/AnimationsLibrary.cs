@@ -1,12 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using AntreasKouloumis.Libraries.Extensions;
+using OpusGrade.DailyCarry.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace AntreasKouloumis.Libraries.Animations {
+namespace OpusGrade.DailyCarry.Animations {
 
     /// <summary>
     /// Static utility methods for linear interpolation animations.

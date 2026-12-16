@@ -2,7 +2,7 @@ using System;
 using JetBrains.Annotations;
 using UnityEngine;
 
-namespace AntreasKouloumis.Libraries.Editors.Attributes {
+namespace OpusGrade.DailyCarry.Editors.Attributes {
 
     /// <summary>
     /// Marks a method to display as a button in the inspector.
