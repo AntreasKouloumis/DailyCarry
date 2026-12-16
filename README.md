@@ -6,6 +6,7 @@ Unity toolkit: animation handlers, collections, extensions, 3D layout groups, in
 
 ## What it does
 
+- **Echo**: opt-in logging tagged by class and grouped by namespace, with a Unity-style console window and an on-screen console for testing on a phone
 - **Animations**: animation handlers (move, rotate, scale, fade, colour) driven by `AnimationData`
 - **Collections**: cache, catalog and index ScriptableObject collections with custom inspectors
 - **Extensions / Utilities**: general extension and utility libraries
@@ -30,6 +31,15 @@ Toolkit components load their data through `DataProvider`. Each project register
 ```csharp
 DataProvider.Register(new MyDataProvider()); // implements IDataProvider
 ```
+
+## Echo
+
+```csharp
+Echo.Info("Fetched PongBall: 1 active, 9 cached");   // shown when BallManager is switched on
+Echo.Raise("Throw speed " + speed);                  // always shown, highlighted, dev builds only
+```
+
+No tag to pass: each log is tagged with the calling class and grouped by its namespace folder. Info and Warning are opt-in per class or namespace; Error and Raise always show. Switch classes in **Tools > DailyCarry > Echo**, in **Echo Settings**, or in the on-screen console on a device (hold three fingers for half a second). See [Documentation~/Echo.md](Documentation~/Echo.md).
 
 ## Editing the toolkit from a project
 

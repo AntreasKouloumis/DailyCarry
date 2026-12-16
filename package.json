@@ -1,8 +1,8 @@
 {
   "name": "com.opusgrade.dailycarry",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "displayName": "DailyCarry",
-  "description": "DailyCarry, part of OpusGrade: Antreas Kouloumis' everyday Unity toolkit. Animation handlers, cache, catalog and index collections, extension and utility libraries, 3D layout groups, inspector attributes and drawers, folder colour coding, script templates and helper sprites.",
+  "description": "DailyCarry, part of OpusGrade: Antreas Kouloumis' everyday Unity toolkit. Echo, an opt-in logger tagged by class with a console window and an on-screen phone console, animation handlers, cache, catalog and index collections, extension and utility libraries, 3D layout groups, inspector attributes and drawers, folder colour coding, script templates and helper sprites.",
   "unity": "6000.0",
   "license": "MIT",
   "author": {
