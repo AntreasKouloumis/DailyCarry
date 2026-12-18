@@ -1,6 +1,6 @@
 # DailyCarry
 
-Unity toolkit: animation handlers, collections, extensions, 3D layout groups, inspector attributes and editor tools, as a UPM package.
+Unity toolkit: Echo logging, animation handlers, collections, extensions, 3D layout groups, inspector attributes and editor tools, as a UPM package.
 
 **Everything you reach for, every project.** Part of [OpusGrade](https://github.com/AntreasKouloumis/OpusGrade).
 
@@ -21,7 +21,7 @@ Requires Unity 6.0 or newer, and UniTask in the project (Unity packages cannot d
 
 ```
 "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
-"com.opusgrade.dailycarry": "https://github.com/AntreasKouloumis/DailyCarry.git#v2.0.0"
+"com.opusgrade.dailycarry": "https://github.com/AntreasKouloumis/DailyCarry.git#v2.1.0"
 ```
 
 ## Data
