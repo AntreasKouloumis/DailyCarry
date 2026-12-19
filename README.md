@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/icon.png" width="96" alt="DailyCarry"></p>
+
 # DailyCarry
 
 Unity toolkit: Echo logging, animation handlers, collections, extensions, 3D layout groups, inspector attributes and editor tools, as a UPM package.
